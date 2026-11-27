@@ -1,0 +1,21 @@
+{
+  "name": "simple-start-page",
+  "version": "1.0.0",
+  "private": true,
+  "description": "一个简洁可配置的个人导航起始页，支持管理员配置与三套主题。",
+  "workspaces": [
+    "server",
+    "web"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,green \"npm run dev -w server\" \"npm run dev -w web\"",
+    "build": "npm run build -w web",
+    "start": "npm run start -w server"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.5"
+  }
+}

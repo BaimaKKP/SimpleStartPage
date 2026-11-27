@@ -1,0 +1,21 @@
+# dependencies
+node_modules/
+
+# build output
+web/dist/
+
+# runtime data (database & uploads)
+server/data/*
+!server/data/.gitkeep
+server/uploads/*
+!server/uploads/.gitkeep
+
+# environment
+.env
+.env.*
+!.env.example
+
+# logs & OS files
+*.log
+.DS_Store
+Thumbs.db
