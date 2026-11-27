@@ -7,6 +7,7 @@
 ## 功能
 
 - **前台**：Logo / 站点名称、分组标题、分割线、网站卡片（图标、标题、说明、外链）
+- **固定网格**：卡片使用固定比例列，宽屏每行最多 6 张，数量变少也不会拉伸占满整行
 - **后台**：站点设置、分组管理、卡片管理、三套主题切换
 - **图片上传**：本地磁盘存储，限制大小与真实文件类型
 - **安全**：单管理员、bcrypt 密码哈希、HttpOnly Cookie、登录限流、参数校验、URL 协议白名单、SQL 预编译
@@ -129,7 +130,9 @@ SimpleStartPage/
 │     ├─ styles/           # 基础样式与三套主题变量
 │     ├─ api/              # Axios 封装
 │     └─ utils/theme.js    # 主题定义与应用
-├─ docs/screenshots/       # README 截图
+├─ docs/
+│  ├─ screenshots/         # README 截图
+│  └─ GIT_GUIDE.md         # Git 初始化、推送、更新与部署流程
 ├─ .env.example
 ├─ .gitignore
 └─ README.md
@@ -199,6 +202,22 @@ SimpleStartPage/
 - 直接使用 `npm run build && npm start`，不需要单独的静态服务器
 - 仓库只包含源码；数据库与上传内容不会提交到 Git，换机器时按快速开始重新初始化即可
 
+## Git 与代码更新
+
+仓库地址：<https://github.com/BaimaKKP/SimpleStartPage>
+
+初始化、绑定远程、首次上传、克隆获取、日常提交与推送、分支、冲突处理、撤销操作以及部署更新流程，见：
+
+- [Git 常用操作指南](docs/GIT_GUIDE.md)
+
+部署环境更新代码的推荐顺序：
+
+```bash
+git pull --rebase
+npm install        # 依赖有变化时
+npm run build
+# 重启服务
+```
 
 ## License
 

@@ -119,7 +119,8 @@ onMounted(load)
 }
 
 .page-inner {
-  max-width: 1120px;
+  --sp-grid-cols: 6;
+  max-width: 1520px;
   margin: 0 auto;
   padding: 78px 24px 104px;
 }
@@ -191,7 +192,7 @@ onMounted(load)
 
 .card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(var(--sp-grid-cols), minmax(0, 1fr));
   gap: 16px;
 }
 
@@ -231,13 +232,44 @@ onMounted(load)
 
 .skeleton-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(var(--sp-grid-cols), minmax(0, 1fr));
   gap: 16px;
 }
 
 .skeleton-card {
   height: 88px;
   border-radius: 16px;
+}
+
+/* 固定比例列：宽屏最多 6 列，卡片不会随数量变少而拉伸 */
+@media (max-width: 1279px) {
+  .page-inner {
+    --sp-grid-cols: 5;
+  }
+}
+
+@media (max-width: 1159px) {
+  .page-inner {
+    --sp-grid-cols: 4;
+  }
+}
+
+@media (max-width: 879px) {
+  .page-inner {
+    --sp-grid-cols: 3;
+  }
+}
+
+@media (max-width: 719px) {
+  .page-inner {
+    --sp-grid-cols: 2;
+  }
+}
+
+@media (max-width: 479px) {
+  .page-inner {
+    --sp-grid-cols: 1;
+  }
 }
 
 @keyframes fade-up {
