@@ -49,8 +49,14 @@ function seedAdmin() {
 }
 
 function seedDemoData() {
+  // 示例数据只在首次初始化时写入。使用标记避免管理员删空分组后重启又被回填。
+  const seeded = db
+    .prepare("SELECT value FROM settings WHERE key = 'demo_seeded'")
+    .get()?.value === '1'
+  if (seeded) return
+
   const { count } = db.prepare('SELECT COUNT(*) AS count FROM groups').get()
-  if (count > 0 || !SEED_DEMO) return
+  const shouldSeed = count === 0 && SEED_DEMO
 
   const demoGroups = [
     {
@@ -76,16 +82,26 @@ function seedDemoData() {
     'INSERT INTO cards (group_id, title, description, url, sort_order) VALUES (?, ?, ?, ?, ?)'
   )
 
-  db.transaction(() => {
-    demoGroups.forEach((group, groupIndex) => {
-      const result = insertGroup.run(group.title, groupIndex)
-      group.cards.forEach((card, cardIndex) => {
-        insertCard.run(result.lastInsertRowid, card[0], card[1], card[2], cardIndex)
+  if (shouldSeed) {
+    db.transaction(() => {
+      demoGroups.forEach((group, groupIndex) => {
+        const result = insertGroup.run(group.title, groupIndex)
+        group.cards.forEach((card, cardIndex) => {
+          insertCard.run(result.lastInsertRowid, card[0], card[1], card[2], cardIndex)
+        })
       })
-    })
-  })()
+    })()
+  }
 
-  console.log('[db] 已写入示例分组和卡片（可在后台删除）')
+  db.prepare(
+    `INSERT INTO settings (key, value, updated_at)
+     VALUES ('demo_seeded', '1', datetime('now'))
+     ON CONFLICT(key) DO UPDATE SET value = '1', updated_at = excluded.updated_at`
+  ).run()
+
+  if (shouldSeed) {
+    console.log('[db] 已写入示例分组和卡片（可在后台删除）')
+  }
 }
 
 seedSettings()

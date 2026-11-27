@@ -142,7 +142,7 @@ SimpleStartPage/
 | 表 | 作用 | 关键字段 |
 | --- | --- | --- |
 | `admin_users` | 管理员账号 | `username` 唯一、`password_hash` |
-| `settings` | 键值配置 | `site_name`、`logo_path`、`theme` |
+| `settings` | 键值配置 | `site_name`、`logo_path`、`theme`、`demo_seeded`（内部标记） |
 | `groups` | 前台分组 | `title`、`sort_order` |
 | `cards` | 网站卡片 | `group_id`（级联删除）、`title`、`description`、`url`、`icon_path`、`sort_order` |
 
