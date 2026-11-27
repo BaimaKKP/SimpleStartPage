@@ -459,6 +459,38 @@ git remote set-url origin https://github.com/BaimaKKP/SimpleStartPage.git
 - 检查 Windows 凭据管理器 / Linux 凭据助手
 - 或改用 SSH
 
+### Git 推送超时或 SSL 证书错误（Steam++ / Watt Toolkit）
+
+Windows 上如果开启了 Steam++（Watt Toolkit）的 GitHub 加速，它可能会把 `github.com` 等域名写入 hosts 指向 `127.0.0.1`，并由本地 443 端口转发。Git 自带的 CA 证书未必信任这个本地证书，可能出现：
+
+```text
+Failed to connect to github.com port 443 ... Timed out
+```
+
+或：
+
+```text
+SSL certificate problem: unable to get local issuer certificate
+```
+
+处理方式（二选一）：
+
+1. 临时关闭 Steam++ 的 GitHub 加速，再执行 Git 命令
+2. 让 Git 使用 Windows 系统证书库：
+
+```bash
+# 只对本次命令生效
+git -c http.sslBackend=schannel push
+
+# 只对当前仓库生效
+git config http.sslBackend schannel
+
+# 对所有仓库生效（可选）
+git config --global http.sslBackend schannel
+```
+
+不要用 `http.sslVerify=false` 关闭证书校验来“解决”问题。
+
 ### `Updates were rejected because the remote contains work...`
 
 先拉取再推送：
